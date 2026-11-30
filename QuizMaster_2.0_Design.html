@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizMaster — учебная викторина</title>
+<style>
+:root{--ink:#17213b;--muted:#69748d;--line:#e7eaf2;--purple:#6857e8;--bg:#f6f7fc;--white:#fff;--green:#16845b;--red:#c94c5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 20px 56px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}.brand{font-size:23px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--purple)}.tag{color:var(--muted);font-size:13px;background:#eeedff;padding:8px 13px;border-radius:30px}.hero{text-align:center;margin:0 auto 30px;max-width:650px}.eyebrow{color:var(--purple);font-weight:750;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}.hero p{color:var(--muted);font-size:17px;margin:0}.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 12px 40px #26315b0b}.section-title{font-size:19px;margin:0 0 16px}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.subject{border:1px solid var(--line);background:#fff;border-radius:17px;padding:18px 12px;text-align:left;cursor:pointer;transition:.18s;color:var(--ink)}.subject:hover{transform:translateY(-3px);border-color:#b9b2ff;box-shadow:0 8px 20px #39307812}.subject .emoji{font-size:29px;display:block;margin-bottom:12px}.subject b{display:block;font-size:15px}.subject small{color:var(--muted)}.note{color:var(--muted);font-size:13px;margin:18px 0 0}.hidden{display:none!important}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.pill{font-size:13px;color:var(--purple);background:#f0efff;border-radius:30px;padding:7px 12px;font-weight:700}.progress{height:8px;background:#eceef5;border-radius:20px;overflow:hidden;margin-bottom:25px}.bar{height:100%;width:0;background:var(--purple);transition:width .25s}.qcount{color:var(--muted);font-size:13px}.question{font-size:clamp(21px,4vw,27px);line-height:1.3;margin:0 0 22px;letter-spacing:-.5px}.answers{display:grid;gap:11px}.answer{border:1px solid var(--line);border-radius:14px;background:white;padding:15px 17px;text-align:left;font:inherit;cursor:pointer;color:var(--ink);transition:.15s}.answer:hover:not(:disabled){border-color:#aaa1ff;background:#faf9ff}.answer:disabled{cursor:default}.answer.correct{border-color:#8ad0b2;background:#edfaf4;color:#116b49}.answer.wrong{border-color:#efacb4;background:#fff2f3;color:#a52e3e}.feedback{min-height:28px;margin:14px 0 4px;font-weight:700}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:17px}.btn{border:0;border-radius:12px;padding:12px 18px;font:700 15px inherit;cursor:pointer}.primary{background:var(--purple);color:#fff}.primary:hover{background:#5544d2}.secondary{background:#f0f1f7;color:#4d5871}.result{text-align:center;padding:15px 5px}.result-icon{font-size:52px}.result h2{font-size:30px;margin:8px 0}.score{font-size:48px;font-weight:850;color:var(--purple);letter-spacing:-2px}.result p{color:var(--muted)}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.footer{text-align:center;color:#8a93a8;font-size:12px;margin-top:25px}
+@media(max-width:680px){.subjects{grid-template-columns:repeat(2,1fr)}.top{margin-bottom:30px}.panel{padding:19px}.tag{display:none}}
+:root{color-scheme:light}
+.top-right{display:flex;align-items:center;gap:12px}
+.theme-toggle{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:12px;padding:9px 12px;font:600 13px system-ui;cursor:pointer;transition:.2s}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+.stat-card{display:flex;align-items:center;gap:12px;background:var(--white);border:1px solid var(--line);border-radius:17px;padding:15px 17px;box-shadow:0 8px 25px #26315b08}
+.stat-icon{font-size:25px}.stat-card strong{display:block;font-size:23px;line-height:1.15}.stat-card small{color:var(--muted);font-size:12px}
+.fact-card{display:flex;gap:15px;align-items:center;padding:17px 20px;margin-bottom:15px;border:1px solid #dcd7ff;border-radius:18px;background:linear-gradient(110deg,#f0efff,#fbfaff)}
+.fact-icon{font-size:28px}.fact-label{font-size:11px;letter-spacing:1.4px;font-weight:850;color:var(--purple)}.fact-card p{margin:3px 0 0;font-weight:600}
+.achievements{margin-top:27px;padding-top:23px;border-top:1px solid var(--line)}
+.achievement-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.achievement-heading h3{margin:3px 0 0;font-size:19px}.achievement-count{font-size:13px;font-weight:750;color:var(--purple);background:#f0efff;padding:7px 11px;border-radius:30px}
+.badge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.badge-item{border:1px solid var(--line);background:var(--bg);border-radius:15px;text-align:center;padding:13px 7px;min-width:0}
+.badge-item .badge-emoji{font-size:27px;display:block;filter:grayscale(1);opacity:.35}
+.badge-item.unlocked{background:#fbfaff;border-color:#d6d0ff}.badge-item.unlocked .badge-emoji{filter:none;opacity:1;animation:badgePop .55s both}
+.badge-item b{display:block;font-size:12px;margin-top:6px}.badge-item small{display:block;color:var(--muted);font-size:10px;line-height:1.3;margin-top:3px}
+@keyframes badgePop{0%{transform:scale(.5) rotate(-18deg)}70%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1)}}
+.panel{animation:panelIn .45s ease both}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-icon{animation:celebrate .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes celebrate{0%{transform:scale(.3) rotate(-25deg);opacity:0}70%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1);opacity:1}}
+.answer.correct{animation:answerIn .3s ease}.score{animation:scoreIn .5s ease both}
+@keyframes answerIn{from{transform:scale(.98)}to{transform:scale(1)}}
+@keyframes scoreIn{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+body.dark{color-scheme:dark;--ink:#edf0ff;--muted:#a2abc3;--line:#303951;--bg:#111827;--white:#1b2538;--purple:#a69aff;--green:#62d6a5;--red:#ff8290}
+body.dark .tag,body.dark .pill,body.dark .achievement-count{background:#302d50;color:#c6bdff}
+body.dark .subject,body.dark .answer,body.dark .theme-toggle{background:#1b2538;color:var(--ink);border-color:var(--line)}
+body.dark .subject:hover,body.dark .answer:hover:not(:disabled){background:#252e46}
+body.dark .fact-card{background:linear-gradient(110deg,#292644,#20283b);border-color:#49416f}
+body.dark .badge-item{background:#172033;border-color:var(--line)}
+body.dark .badge-item.unlocked{background:#282544;border-color:#6259a3}
+body.dark .secondary{background:#303951;color:#edf0ff}
+body.dark .answer.correct{background:#173c35;color:#8ce4bd;border-color:#357b65}
+body.dark .answer.wrong{background:#472832;color:#ff9eaa;border-color:#8c4858}
+@media(max-width:680px){.dashboard{gap:7px}.stat-card{padding:11px 8px;gap:7px}.stat-icon{font-size:20px}.stat-card strong{font-size:19px}.stat-card small{font-size:10px}.badge-grid{grid-template-columns:repeat(3,1fr)}.theme-toggle span{display:none}.top-right{gap:6px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* School edition */
+:root{--school-yellow:#ffe7a3;--school-blue:#e9f2ff;--school-lilac:#eeeaff;--school-green:#e5f6ec}
+.hero .eyebrow{letter-spacing:1.8px}
+.hero h1{color:var(--ink)}
+.school-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 15px}
+.school-nav button{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:13px;padding:10px 14px;font:700 13px system-ui;cursor:pointer}
+.school-nav button:hover{border-color:var(--purple);background:#f7f5ff}
+.learning-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 15px}
+.tool-card{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:16px}
+.tool-card h3{margin:0 0 5px;font-size:16px}.tool-card p{margin:0;color:var(--muted);font-size:13px}
+.xp-track{height:9px;background:#eceef5;border-radius:20px;overflow:hidden;margin-top:8px}.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#8b7cf6,#5f50d7)}
+.difficulty-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.difficulty-row label{font-weight:700;font-size:13px}
+.difficulty-row select,.library-filter,.dictionary-search{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--white);color:var(--ink);font:inherit}
+.explanation{border:1px solid #c9e6d5;background:#f0fbf4;border-radius:13px;padding:13px 15px;margin-top:10px;color:#245b43;font-size:14px}
+.library-list,.dictionary-list{display:grid;gap:10px}
+.library-item,.term-item{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--white)}
+.library-item b,.term-item b{display:block;margin-bottom:5px}
+.library-item p,.term-item p{margin:0;color:var(--muted);font-size:13px}
+.library-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.library-meta span{font-size:11px;border-radius:20px;padding:4px 8px;background:#f0efff;color:var(--purple);font-weight:700}
+.library-controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.library-controls select,.library-controls input{flex:1;min-width:170px}
+.back-link{margin-bottom:13px}
+body.dark .school-nav button,body.dark .tool-card,body.dark .library-item,body.dark .term-item{background:var(--white);color:var(--ink);border-color:var(--line)}
+body.dark .school-nav button:hover{background:#252e46}
+body.dark .explanation{background:#173c35;color:#a8e8c8;border-color:#357b65}
+@media(max-width:600px){.learning-tools{grid-template-columns:1fr}.school-nav button{flex:1}.library-controls{display:grid}}
+
+
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aaa1ff;outline-offset:2px}
+
+/* QuizMaster 2.0 */
+.school-nav{position:sticky;top:8px;z-index:5;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:16px}.school-nav button.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.hero-v2{background:linear-gradient(120deg,#f0efff,#f8f7ff 58%,#eaf3ff);border:1px solid #dedaff;border-radius:22px;padding:24px;margin-bottom:18px}.hero-v2 h2{font-size:clamp(26px,4vw,36px);line-height:1.12;margin:8px 0}.hero-v2 p{color:#625d78;margin:0}.section-kicker{font-size:11px;letter-spacing:1.4px;font-weight:850;color:var(--purple)}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:22px}.feature-tile{border:1px solid var(--line);border-radius:17px;padding:17px;background:var(--white);text-align:left;cursor:pointer;color:var(--ink);transition:.2s}.feature-tile:hover{transform:translateY(-3px);border-color:#b9b2ff;box-shadow:0 8px 22px #39307812}.feature-tile .big{font-size:28px;display:block;margin-bottom:8px}.feature-tile b,.feature-tile small{display:block}.feature-tile small{color:var(--muted);margin-top:3px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.metric{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:14px}.metric strong{display:block;font-size:25px}.metric span{font-size:12px;color:var(--muted)}.chart-bars{display:grid;gap:13px;margin-top:16px}.chart-row{display:grid;grid-template-columns:minmax(125px,1fr) 2fr 40px;align-items:center;gap:9px;font-size:13px}.chart-track{height:9px;background:var(--line);border-radius:20px;overflow:hidden}.chart-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#9b8df8,#6554df);animation:grow .7s ease}.chart-row b{text-align:right}@keyframes grow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.case-card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--white)}.case-options{display:grid;gap:10px;margin-top:14px}.case-option{border:1px solid var(--line);border-radius:13px;background:var(--white);padding:13px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}.case-option:hover{border-color:var(--purple)}.case-option.correct{border-color:#80c9a7;background:#effaf4}.case-option.incorrect{border-color:#e6a1aa;background:#fff2f3}.case-result{margin-top:15px;padding:15px;border-radius:13px;background:#effaf4;color:#245b43;border:1px solid #c9e6d5}
+.flashcard-stage{max-width:620px;margin:20px auto}.flashcard{min-height:240px;width:100%;border:0;border-radius:22px;padding:28px;background:linear-gradient(135deg,#7565e9,#5143c8);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;box-shadow:0 18px 40px #5143c82c;transition:transform .35s}.flashcard.flipped{transform:rotateY(180deg)}.flashcard-label{font-size:11px;letter-spacing:1.5px;color:#e3deff;font-weight:800}.flashcard h3{font-size:clamp(22px,4vw,29px);line-height:1.25;margin:14px 0}.flash-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:13px 0}.flash-controls button{border:0;border-radius:12px;padding:11px 15px;font-weight:750;cursor:pointer}.flash-known{background:#e5f6ec;color:#176d4c}.flash-repeat{background:#fff0df;color:#8c571f}.new-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.new-section-title h2{margin:4px 0;font-size:23px}.mini-tag{background:#f0efff;color:var(--purple);padding:6px 10px;border-radius:30px;font-size:12px;font-weight:750}
+body.dark .hero-v2{background:linear-gradient(120deg,#292644,#20283b);border-color:#49416f}body.dark .hero-v2 p{color:var(--muted)}body.dark .case-result{background:#173c35;color:#a8e8c8;border-color:#357b65}
+@media(max-width:680px){.metric-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr 1fr}.chart-row{grid-template-columns:1fr 1fr 35px;font-size:11px}.school-nav{position:static}.case-card{padding:15px}}@media(prefers-reduced-motion:reduce){.feature-tile,.flashcard,.chart-fill{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ Quiz<span>Master</span></div><div class="top-right"><div class="tag">Учись · Играй · Проверяй знания</div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" onclick="toggleTheme()">🌙 <span>Тёмная тема</span></button></div></header>
+<section class="hero"><div class="eyebrow">Твоя учебная викторина</div><h1>Проверь знания<br>в области права!</h1><p>Выбери отрасль российского права, ответь на вопросы и узнай свой результат.</p></section>
+<section class="dashboard">
+<div class="stat-card"><span class="stat-icon">🎯</span><div><strong id="statPlayed">0</strong><small>Викторин пройдено</small></div></div>
+<div class="stat-card"><span class="stat-icon">⭐</span><div><strong id="statPoints">0</strong><small>Правильных ответов</small></div></div>
+<div class="stat-card"><span class="stat-icon">🏅</span><div><strong id="statBadges">0</strong><small>Получено значков</small></div></div>
+</section>
+<section class="fact-card" aria-live="polite"><div class="fact-icon">💡</div><div><div class="fact-label">ФАКТ ДНЯ</div><p id="dailyFact"></p></div></section>
+
+<section class="learning-tools">
+ <div class="tool-card"><div class="eyebrow">ТВОЙ УРОВЕНЬ</div><h3>🎓 <span id="levelLabel">Уровень 1</span></h3><div><b id="xpLabel">0 XP</b> <small id="xpNext" style="color:var(--muted)">/ 100 XP до следующего уровня</small></div><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div></div>
+ <div class="tool-card"><div class="eyebrow">УЧЕБНЫЙ ПУТЬ</div><h3>📚 Тренируй юридическое мышление</h3><p>Выбирай сложность, разбирай ответы и пополняй словарь правовых понятий.</p></div>
+</section>
+<nav class="school-nav" aria-label="Разделы QuizMaster">
+ <button type="button" class="active" data-section="home" onclick="showSection('home')">🏫 Главная</button>
+ <button type="button" data-section="cases" onclick="openCases()">⚖️ Практикум</button>
+ <button type="button" data-section="stats" onclick="openStats()">📊 Статистика</button>
+ <button type="button" data-section="cards" onclick="openFlashcards()">🃏 Карточки</button>
+ <button type="button" data-section="library" onclick="openLibrary()">📚 Библиотека</button>
+ <button type="button" data-section="dictionary" onclick="openDictionary()">📖 Словарь</button>
+</nav>
+
+<section id="home" class="panel">
+<div class="hero-v2"><div class="section-kicker">QUIZMASTER 2.0 · ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА</div><h2>Изучай право. Думай как юрист.</h2><p>Проверяй знания, разбирай жизненные ситуации, запоминай термины и следи за своим прогрессом.</p></div>
+<h2 class="section-title">Выбери формат обучения</h2><div class="feature-grid">
+<button class="feature-tile" onclick="showSection('home')"><span class="big">🎯</span><b>Викторины</b><small>Проверь знания по пяти отраслям</small></button>
+<button class="feature-tile" onclick="openCases()"><span class="big">⚖️</span><b>Юридические ситуации</b><small>Применяй нормы права на практике</small></button>
+<button class="feature-tile" onclick="openFlashcards()"><span class="big">🃏</span><b>Карточки</b><small>Запоминай термины и определения</small></button>
+<button class="feature-tile" onclick="openStats()"><span class="big">📊</span><b>Моя статистика</b><small>Отслеживай личный прогресс</small></button></div>
+<h2 class="section-title">Выбери отрасль права</h2>
+<div class="difficulty-row"><label for="difficulty">Уровень сложности:</label><select id="difficulty"><option value="easy">🟢 Лёгкий</option><option value="medium" selected>🟡 Средний</option><option value="hard">🔴 Экспертный</option></select></div>
+<div class="subjects">
+<button class="subject" onclick="start('criminal')"><span class="emoji">⚖️</span><b>Уголовное право</b><small>30 вопросов</small></button>
+<button class="subject" onclick="start('administrative')"><span class="emoji">🏛️</span><b>Административное право</b><small>30 вопросов</small></button>
+<button class="subject" onclick="start('civil')"><span class="emoji">📄</span><b>Гражданское право</b><small>30 вопросов</small></button>
+<button class="subject" onclick="start('constitutional')"><span class="emoji">📜</span><b>Конституционное право</b><small>30 вопросов</small></button>
+<button class="subject" onclick="start('labor')"><span class="emoji">💼</span><b>Трудовое право</b><small>30 вопросов</small></button>
+</div>
+<section class="achievements"><div class="achievement-heading"><div><div class="eyebrow">ТВОЙ ПРОГРЕСС</div><h3>Достижения и значки</h3></div><span class="achievement-count" id="achievementCount">0 / 5</span></div>
+<div class="badge-grid" id="badgeGrid"></div></section>
+<p class="note">В каждой викторине 30 вопросов. За каждый правильный ответ начисляется 1 балл. Вопросы составлены по основам законодательства РФ и предназначены для обучения. Для практических ситуаций проверяй актуальную редакцию закона.</p></section>
+<section id="quiz" class="panel hidden"><div class="quiz-head"><span id="subjectPill" class="pill">Уголовное право</span><span id="qcount" class="qcount">Вопрос 1 из 20</span></div><div class="progress"><div id="bar" class="bar"></div></div><h2 id="question" class="question"></h2><div id="answers" class="answers"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="btn secondary" onclick="goHome()">← К предметам</button><button id="next" class="btn primary" onclick="nextQuestion()" disabled>Далее →</button></div></section>
+<section id="result" class="panel hidden"><div class="result"><div class="result-icon" id="resultIcon">🎉</div><div class="eyebrow">Викторина завершена</div><h2 id="resultTitle">Отличная работа!</h2><div class="score" id="score">5/5</div><p id="resultText">Ты правильно ответил на все вопросы.</p><div class="result-actions"><button class="btn primary" onclick="restart()">Пройти ещё раз</button><button class="btn secondary" onclick="goHome()">Выбрать другой предмет</button></div></div></section>
+
+<section id="library" class="panel hidden">
+ <button class="btn secondary back-link" onclick="showSection('home')">← На главную</button>
+ <div class="eyebrow">БАЗА ЗНАНИЙ</div><h2 class="section-title">📚 Библиотека вопросов</h2>
+ <p class="note" style="margin-top:-8px">Все задания по отраслям права: изучай формулировки, правильные ответы и пояснения.</p>
+ <div class="library-controls">
+  <select id="librarySubject" class="library-filter" onchange="renderLibrary()"><option value="all">Все отрасли права</option></select>
+  <input id="librarySearch" class="library-filter" placeholder="Поиск по вопросам..." oninput="renderLibrary()">
+ </div>
+ <div id="libraryCount" class="note"></div><div id="libraryList" class="library-list"></div>
+</section>
+<section id="dictionary" class="panel hidden">
+ <button class="btn secondary back-link" onclick="showSection('home')">← На главную</button>
+ <div class="eyebrow">МИНИ-СПРАВОЧНИК</div><h2 class="section-title">📖 Юридический словарь</h2>
+ <p class="note" style="margin-top:-8px">Краткие определения основных правовых понятий.</p>
+ <input id="dictionarySearch" class="dictionary-search" style="width:100%;margin-bottom:13px" placeholder="Найти термин..." oninput="renderDictionary()">
+ <div id="dictionaryList" class="dictionary-list"></div>
+</section>
+
+
+<section id="cases" class="panel hidden"><button class="btn secondary back-link" onclick="showSection('home')">← На главную</button><div class="new-section-title"><div><div class="section-kicker">ПРАКТИЧЕСКОЕ ОБУЧЕНИЕ</div><h2>⚖️ Разбор юридических ситуаций</h2></div><span class="mini-tag">Кейсы</span></div><p class="note">Прочитай ситуацию, выбери решение и изучи правовое обоснование. Кейсы учебные и не заменяют юридическую консультацию.</p><div class="case-card"><div class="library-meta"><span id="caseCategory"></span><span id="caseDifficulty"></span><span id="caseNumber"></span></div><h3 id="caseTitle" style="font-size:23px;margin:16px 0 8px"></h3><p id="caseText" style="color:var(--muted)"></p><h3 style="font-size:16px">Как следует поступить?</h3><div id="caseOptions" class="case-options"></div><div id="caseFeedback" aria-live="polite"></div><div class="actions"><button class="btn secondary" onclick="showSection('home')">← К разделам</button><button class="btn primary" id="caseNext" onclick="nextCase()" disabled>Следующая ситуация →</button></div></div></section>
+<section id="stats" class="panel hidden"><button class="btn secondary back-link" onclick="showSection('home')">← На главную</button><div class="new-section-title"><div><div class="section-kicker">ТВОЙ УЧЕБНЫЙ ПРОГРЕСС</div><h2>📊 Личная статистика</h2></div><span class="mini-tag">Мой кабинет</span></div><p class="note">Показатели основаны на результатах викторин, сохранённых в этом браузере. Проценты по предметам являются ориентировочной визуализацией.</p><div class="metric-grid"><div class="metric"><strong id="statsPlayed">0</strong><span>Пройдено викторин</span></div><div class="metric"><strong id="statsAccuracy">—</strong><span>Правильных ответов</span></div><div class="metric"><strong id="statsXp">0</strong><span>Набрано XP</span></div><div class="metric"><strong id="statsBadges">0</strong><span>Получено значков</span></div></div><div class="tool-card"><div class="section-kicker">УСПЕВАЕМОСТЬ</div><h3>Результаты по отраслям права</h3><div id="subjectStats" class="chart-bars"></div></div><div class="tool-card" style="margin-top:12px"><div class="section-kicker">ТВОЙ УРОВЕНЬ</div><h3 id="statsLevel">Уровень 1</h3><div class="xp-track"><div id="statsXpFill" class="xp-fill"></div></div><p id="statsXpCaption" class="note">0 XP</p></div></section>
+<section id="cards" class="panel hidden"><button class="btn secondary back-link" onclick="showSection('home')">← На главную</button><div class="new-section-title"><div><div class="section-kicker">ЗАПОМИНАНИЕ И ПОВТОРЕНИЕ</div><h2>🃏 Карточки для запоминания</h2></div><span class="mini-tag">Flashcards</span></div><div class="library-controls"><select id="flashCategory" class="library-filter" onchange="filterFlashcards()"><option value="all">Все отрасли права</option><option>Уголовное право</option><option>Гражданское право</option><option>Административное право</option><option>Конституционное право</option><option>Трудовое право</option></select><span id="flashCounter" class="note"></span></div><div class="flashcard-stage"><button class="flashcard" id="flashcard" onclick="flipFlashcard()"><span class="flashcard-label" id="flashLabel">ТЕРМИН</span><h3 id="flashTerm">Презумпция невиновности</h3><p style="font-size:12px;color:#e8e4ff">Нажми, чтобы перевернуть</p></button></div><div class="flash-controls"><button class="flash-repeat" onclick="markFlashcard(false)">↻ Нужно повторить</button><button class="flash-known" onclick="markFlashcard(true)">✓ Знаю</button></div><div class="actions" style="justify-content:center"><button class="btn secondary" onclick="prevFlashcard()">← Назад</button><button class="btn primary" onclick="nextFlashcard()">Следующая →</button></div><p class="note" id="flashProgress" style="text-align:center"></p></section>
+<div class="footer">QuizMaster · Основы законодательства Российской Федерации · Учиться может быть интересно</div>
+</main>
+<script>
+const data={
+ criminal:{name:'Уголовное право',qs:[
+ ['Какой основной нормативный акт устанавливает преступность деяний и наказания за них в России?',['Гражданский кодекс РФ','Уголовный кодекс РФ','Трудовой кодекс РФ','КоАП РФ'],1],
+ ['С какого возраста по общему правилу наступает уголовная ответственность?',['С 14 лет','С 15 лет','С 16 лет','С 18 лет'],2],
+ ['С какого возраста ответственность наступает за отдельные прямо перечисленные в законе преступления?',['С 10 лет','С 12 лет','С 14 лет','С 16 лет'],2],
+ ['Что означает презумпция невиновности?',['Каждый обязан доказывать свою невиновность','Человек считается невиновным, пока его виновность не доказана и не установлена вступившим в силу приговором суда','Любое подозрение означает виновность','Виновность устанавливает работодатель'],1],
+ ['Как называется виновное общественно опасное деяние, запрещённое Уголовным кодексом под угрозой наказания?',['Проступок','Преступление','Гражданский спор','Дисциплинарное нарушение'],1]
+,
+["Что является формой вины, при которой лицо осознаёт общественную опасность деяния и предвидит возможность или неизбежность последствий?", ["Умысел", "Невиновное причинение вреда", "Случай", "Гражданская ответственность"], 0],
+["Какие две основные формы вины предусмотрены уголовным законом?", ["Умысел и неосторожность", "Намерение и случайность", "Прямота и косвенность", "Действие и бездействие"], 0],
+["Что такое необходимая оборона?", ["Причинение вреда при защите от общественно опасного посягательства в пределах, установленных законом", "Любое причинение вреда обидчику после конфликта", "Самостоятельное назначение наказания", "Отказ выполнять законное требование"], 0],
+["Что означает крайняя необходимость?", ["Причинение меньшего вреда для устранения непосредственно угрожающей опасности, если её нельзя устранить иначе", "Причинение вреда из мести", "Любое нарушение правил ради удобства", "Отказ от помощи другому лицу"], 0],
+["Что такое соучастие в преступлении?", ["Умышленное совместное участие двух или более лиц в совершении умышленного преступления", "Случайное присутствие рядом с местом происшествия", "Помощь потерпевшему после преступления", "Совместное заключение гражданского договора"], 0],
+["Кто признаётся исполнителем преступления?", ["Лицо, непосредственно совершившее преступление либо непосредственно участвовавшее в его совершении", "Любой свидетель события", "Только лицо, сообщившее о преступлении", "Потерпевший"], 0],
+["Что такое покушение на преступление?", ["Умышленные действия или бездействие, непосредственно направленные на совершение преступления, если оно не было доведено до конца по независящим причинам", "Любая мысль о совершении преступления", "Добровольный отказ до начала действий", "Совершение административного проступка"], 0],
+["Что такое добровольный отказ от преступления?", ["Прекращение приготовления или действий, непосредственно направленных на преступление, при осознании возможности довести его до конца", "Отказ признать вину после задержания", "Неявка свидетеля в суд", "Возврат имущества после вступившего в силу приговора"], 0],
+["Какая цель наказания прямо предусмотрена УК РФ?", ["Восстановление социальной справедливости, исправление осуждённого и предупреждение новых преступлений", "Получение дохода государством", "Возмещение любых частных долгов", "Публичное унижение осуждённого"], 0],
+["Какое из перечисленного относится к видам уголовного наказания?", ["Штраф", "Предупреждение по КоАП РФ", "Замечание работодателя", "Лишение водительских прав как административное наказание"], 0],
+["Кто может назначить уголовное наказание?", ["Только суд", "Работодатель", "Полиция по своему усмотрению", "Любой гражданин"], 0],
+["Что такое рецидив преступлений в общем смысле УК РФ?", ["Совершение умышленного преступления лицом, имеющим судимость за ранее совершённое умышленное преступление, при условиях закона", "Повторное нарушение школьных правил", "Любое второе правонарушение за год", "Совершение двух действий в один день"], 0],
+["В каком случае уголовная ответственность по общему правилу может наступать с 14 лет?", ["За отдельные преступления, прямо перечисленные в УК РФ", "За любое преступление", "Только за преступления небольшой тяжести", "Ни в каком случае"], 0],
+["Что означает принцип законности в уголовном праве?", ["Преступность деяния и его наказуемость определяются только Уголовным кодексом РФ", "Наказание можно назначить по обычаю", "Ответственность устанавливает потерпевший", "Суд может применять любой закон другой страны по своему выбору"], 0],
+["Что такое амнистия?", ["Акт Государственной Думы, который может распространяться на индивидуально не определённый круг лиц", "Решение работодателя простить работника", "Отмена любого закона Президентом", "Автоматическое прекращение всех судебных дел"], 0] ]},
+ administrative:{name:'Административное право',qs:[
+ ['Какой кодекс регулирует административные правонарушения на федеральном уровне?',['Уголовный кодекс РФ','Кодекс РФ об административных правонарушениях','Гражданский кодекс РФ','Семейный кодекс РФ'],1],
+ ['С какого возраста по общему правилу наступает административная ответственность?',['С 14 лет','С 15 лет','С 16 лет','С 18 лет'],2],
+ ['Какое из перечисленного является административным наказанием?',['Лишение свободы','Административный штраф','Увольнение по собственному желанию','Расторжение договора купли-продажи'],1],
+ ['Что обычно понимается под административным правонарушением?',['Любое нарушение обещания другу','Противоправное виновное действие или бездействие, за которое законом установлена административная ответственность','Только тяжкое преступление','Любое гражданско-правовое разногласие'],1],
+ ['Какой принцип означает, что лицо не обязано доказывать свою невиновность в административном правонарушении?',['Презумпция невиновности','Свобода договора','Неприкосновенность жилища','Разделение властей'],0]
+,
+["Для чего применяются административные наказания?", ["Для предупреждения новых правонарушений самим правонарушителем и другими лицами", "Для возмещения любого гражданского долга", "Для увольнения с работы", "Для назначения уголовного наказания"], 0],
+["Какое наказание является самым мягким из перечисленных?", ["Предупреждение", "Административный арест", "Дисквалификация", "Административное приостановление деятельности"], 0],
+["В какой форме обычно выносится административное предупреждение?", ["В письменной форме", "Только устно", "В виде телефонного звонка", "В форме частного письма потерпевшего"], 0],
+["Кто вправе рассматривать дела об административных правонарушениях?", ["Суды, органы и должностные лица, уполномоченные КоАП РФ и законами субъектов РФ", "Любой гражданин", "Только работодатель нарушителя", "Только нотариус"], 0],
+["Что такое административный штраф?", ["Денежное взыскание, являющееся административным наказанием", "Компенсация по договору между гражданами", "Уголовное наказание в виде лишения свободы", "Добровольное пожертвование"], 0],
+["Можно ли привлечь к административной ответственности юридическое лицо?", ["Да, если это предусмотрено законом и установлены необходимые условия ответственности", "Нет, отвечают только физические лица", "Только если организация государственная", "Только по решению её директора"], 0],
+["Что является одним из обязательных признаков административного правонарушения?", ["Противоправность и виновность деяния", "Наличие трудового договора", "Причинение только имущественного ущерба", "Обязательное наличие потерпевшего"], 0],
+["Каков общий возраст наступления административной ответственности в России?", ["16 лет", "14 лет", "18 лет", "21 год"], 0],
+["Какой срок обычно установлен КоАП РФ для подачи жалобы на постановление по делу об административном правонарушении?", ["10 дней со дня вручения или получения копии постановления", "3 дня со дня события", "1 месяц со дня составления протокола", "1 год со дня оплаты штрафа"], 0],
+["Что фиксирует протокол об административном правонарушении, когда его составление предусмотрено законом?", ["Сведения о событии правонарушения и иные необходимые данные", "Только мнение потерпевшего", "Трудовой стаж лица", "Решение о назначении уголовного наказания"], 0],
+["Что может сделать лицо, в отношении которого ведётся производство по делу?", ["Знакомиться с материалами дела, давать объяснения, представлять доказательства и заявлять ходатайства", "Самостоятельно отменить постановление суда", "Назначить наказание должностному лицу", "Удалить материалы дела"], 0],
+["Как называется мера, применяемая для обеспечения производства по делу и не являющаяся наказанием?", ["Мера обеспечения производства по делу", "Гражданско-правовая сделка", "Уголовное наказание", "Дисциплинарное взыскание"], 0],
+["Что означает презумпция невиновности в производстве по делам об административных правонарушениях?", ["Лицо считается невиновным, пока его вина не будет доказана в установленном порядке", "Лицо обязано доказать свою невиновность", "Вина устанавливается заявителем", "Любое подозрение достаточно для наказания"], 0],
+["Какое из перечисленного может быть административным наказанием?", ["Лишение специального права, предоставленного физическому лицу", "Лишение свободы на 10 лет", "Увольнение с работы", "Признание сделки недействительной"], 0],
+["Что обычно происходит, если постановление по делу обжаловано в установленном порядке?", ["Жалоба рассматривается уполномоченным судом или органом", "Постановление автоматически становится уголовным приговором", "Дело всегда прекращается без рассмотрения", "Штраф автоматически удваивается"], 0] ]},
+ civil:{name:'Гражданское право',qs:[
+ ['Какой основной кодекс регулирует имущественные и связанные с ними личные неимущественные отношения?',['Уголовный кодекс РФ','Гражданский кодекс РФ','Трудовой кодекс РФ','КоАП РФ'],1],
+ ['Что из перечисленного относится к объектам гражданских прав?',['Только государственные должности','Вещи, деньги, ценные бумаги и иное имущество','Только административные наказания','Только выборы'],1],
+ ['С какого возраста по общему правилу наступает полная гражданская дееспособность?',['С 14 лет','С 16 лет','С 18 лет','С 21 года'],2],
+ ['Что такое договор в гражданском праве?',['Соглашение двух или нескольких лиц об установлении, изменении или прекращении гражданских прав и обязанностей','Решение суда о наказании','Устное предупреждение полиции','Внутреннее правило школы'],0],
+ ['Какой способ защиты гражданских прав прямо предусмотрен законом?',['Самовольное назначение наказания','Признание права','Лишение гражданства без процедуры','Отмена Конституции'],1]
+,
+["С какого момента гражданин приобретает правоспособность?", ["С момента рождения", "С 14 лет", "С 16 лет", "С момента получения паспорта"], 0],
+["Когда по общему правилу прекращается правоспособность гражданина?", ["Со смертью", "При достижении 60 лет", "При смене места жительства", "При заключении брака"], 0],
+["Что включает право собственности?", ["Владение, пользование и распоряжение имуществом", "Только хранение имущества", "Только получение дохода", "Только право дарить имущество"], 0],
+["Как называется предложение заключить договор, адресованное одному или нескольким конкретным лицам и содержащее существенные условия?", ["Оферта", "Иск", "Протокол", "Завещание"], 0],
+["Как называется ответ лица о полном и безоговорочном принятии предложения заключить договор?", ["Акцепт", "Рекламация", "Исковое заявление", "Доверенность"], 0],
+["Каков общий срок исковой давности по гражданским требованиям?", ["Три года", "Один месяц", "Шесть месяцев", "Десять лет"], 0],
+["С какого возраста несовершеннолетние от 14 до 18 лет обычно самостоятельно совершают сделки?", ["С письменного согласия законных представителей, кроме сделок, которые закон разрешает совершать самостоятельно", "Вообще не могут совершать сделки", "Только с разрешения суда", "Без каких-либо ограничений"], 0],
+["Какие сделки малолетние от 6 до 14 лет вправе самостоятельно совершать в предусмотренных законом пределах?", ["Мелкие бытовые сделки и некоторые другие прямо предусмотренные законом сделки", "Любые сделки с недвижимостью", "Любые кредитные договоры", "Любые сделки с автомобилями"], 0],
+["Что такое юридическое лицо?", ["Организация, которая имеет обособленное имущество и самостоятельно отвечает им по своим обязательствам", "Любой гражданин старше 18 лет", "Только государственный орган", "Любая группа друзей"], 0],
+["Как называется переход имущества умершего к другим лицам в порядке, установленном законом?", ["Наследование", "Дарение", "Аренда", "Подряд"], 0],
+["Какая форма завещания является общей по российскому праву?", ["Письменная нотариально удостоверенная форма, если закон не предусматривает исключение", "Устное обещание родственникам", "Сообщение в социальной сети", "Запись на обычном листе без соблюдения требований закона"], 0],
+["Что такое возмещение вреда в гражданском праве?", ["Компенсация причинённого вреда в случаях и порядке, установленных законом", "Административное наказание", "Автоматическое лишение свободы", "Отмена паспорта"], 0],
+["Какой договор предполагает передачу имущества за плату во временное владение и/или пользование?", ["Договор аренды", "Договор дарения", "Договор поручения", "Завещание"], 0],
+["Что означает свобода договора?", ["Граждане и юридические лица свободны в заключении договора в пределах, установленных законом", "Любой договор можно заключить с нарушением закона", "Договор всегда обязателен даже без согласия сторон", "Условия договора устанавливает только одна сторона"], 0],
+["Какой орган обычно осуществляет государственную регистрацию прав на недвижимость?", ["Росреестр", "ГИБДД", "Федеральная служба судебных приставов", "ЗАГС"], 0] ]},
+ constitutional:{name:'Конституционное право',qs:[
+ ['Какой нормативный правовой акт имеет высшую юридическую силу в России?',['Федеральный закон','Указ губернатора','Конституция РФ','Постановление администрации школы'],2],
+ ['В каком году была принята действующая Конституция Российской Федерации?',['1991','1993','1995','2000'],1],
+ ['Кто является носителем суверенитета и единственным источником власти в России согласно Конституции?',['Правительство РФ','Народ','Государственная Дума','Судебная система'],1],
+ ['На какие три ветви разделяется государственная власть?',['Федеральная, региональная и местная','Законодательная, исполнительная и судебная','Гражданская, уголовная и административная','Высшая, средняя и низшая'],1],
+ ['Как называется основной закон государства, закрепляющий основы государственного строя, права и свободы человека?',['Конституция','Трудовой договор','Гражданский кодекс','Приказ ведомства'],0]
+,
+["Как Россия характеризуется в статье 1 Конституции РФ?", ["Демократическое федеративное правовое государство с республиканской формой правления", "Абсолютная монархия", "Унитарная теократическая республика", "Конфедерация"], 0],
+["Какой принцип закреплён в статье 2 Конституции РФ?", ["Человек, его права и свободы являются высшей ценностью", "Государство выше прав человека", "Права человека определяются только местными обычаями", "Права предоставляются только после службы"], 0],
+["Кто является главой Российского государства?", ["Президент Российской Федерации", "Председатель Государственной Думы", "Председатель Верховного Суда", "Губернатор Москвы"], 0],
+["Как называется парламент Российской Федерации?", ["Федеральное Собрание", "Государственный Совет", "Конституционное Собрание", "Совет Министров"], 0],
+["Из каких палат состоит Федеральное Собрание?", ["Совет Федерации и Государственная Дума", "Правительство и Совет Безопасности", "Верховный Суд и Конституционный Суд", "Президент и Государственный Совет"], 0],
+["Какой орган осуществляет исполнительную власть Российской Федерации?", ["Правительство РФ", "Государственная Дума", "Совет Федерации", "Конституционный Суд"], 0],
+["Какой суд является высшим судебным органом по гражданским, уголовным, административным и иным делам, подсудным судам общей юрисдикции и арбитражным судам?", ["Верховный Суд РФ", "Конституционный Суд РФ", "Мировой судья", "Районная администрация"], 0],
+["Какой орган разрешает вопросы соответствия нормативных актов Конституции РФ в пределах своей компетенции?", ["Конституционный Суд РФ", "Центральный банк РФ", "Счётная палата", "Государственная Дума единолично"], 0],
+["Какой государственный язык установлен на всей территории России?", ["Русский язык", "Английский язык", "Любой язык по выбору региона", "Только язык большинства жителей субъекта"], 0],
+["Что означает светский характер государства?", ["Никакая религия не может устанавливаться в качестве государственной или обязательной", "Государство устанавливает обязательную религию", "Религиозные организации заменяют органы власти", "Гражданам запрещено исповедовать религию"], 0],
+["Какой принцип лежит в основе федеративного устройства России?", ["Государственная целостность и разграничение предметов ведения и полномочий", "Полная независимость каждого региона", "Отсутствие единой Конституции", "Подчинение всех регионов иностранным государствам"], 0],
+["Как Конституция РФ определяет источник власти в России?", ["Многонациональный народ Российской Федерации", "Только Президент РФ", "Только Правительство РФ", "Только суды"], 0],
+["Какое право относится к личным (гражданским) правам человека?", ["Право на жизнь", "Право на ежегодный оплачиваемый отпуск", "Право на забастовку", "Право на социальную пенсию по возрасту"], 0],
+["Что означает равенство всех перед законом и судом?", ["Государство обязано обеспечивать равную правовую защиту без необоснованной дискриминации", "Закон применяется только к гражданам", "Суд может выбирать, кого считать равным", "Должностные лица не подчиняются закону"], 0],
+["Кто может участвовать в управлении делами государства непосредственно и через представителей?", ["Граждане Российской Федерации в предусмотренных Конституцией и законом формах", "Только государственные служащие", "Только депутаты", "Только лица с высшим образованием"], 0] ]},
+ labor:{name:'Трудовое право',qs:[
+ ['Какой кодекс регулирует трудовые отношения в России?',['Гражданский кодекс РФ','Трудовой кодекс РФ','Уголовный кодекс РФ','КоАП РФ'],1],
+ ['Какова нормальная продолжительность рабочей недели по общему правилу?',['Не более 24 часов','Не более 36 часов','Не более 40 часов','Не более 48 часов'],2],
+ ['С какого возраста обычно допускается заключение трудового договора?',['С 14 лет в любых случаях','С 15 лет в любых случаях','С 16 лет, с предусмотренными законом исключениями','Только с 18 лет'],2],
+ ['Какова минимальная продолжительность ежегодного основного оплачиваемого отпуска по общему правилу?',['14 календарных дней','21 календарный день','28 календарных дней','35 календарных дней'],2],
+ ['Какой документ обычно оформляет соглашение между работником и работодателем?',['Трудовой договор','Договор дарения','Завещание','Административный протокол'],0],
+["В какой форме по общему правилу заключается трудовой договор?", ["В письменной форме в двух экземплярах", "Только устно", "В виде сообщения в мессенджере", "В форме нотариального завещания"], 0],
+["Какова максимальная продолжительность испытания по общему правилу?", ["Три месяца", "Один год", "Шесть месяцев для всех работников", "Две недели для всех работников"], 0],
+["Как часто работодатель обязан выплачивать заработную плату?", ["Не реже чем каждые полмесяца", "Один раз в месяц", "Один раз в квартал", "По усмотрению работодателя"], 0],
+["С какого времени по общему правилу считается ночное время?", ["С 22:00 до 6:00", "С 20:00 до 5:00", "С 23:00 до 7:00", "С 00:00 до 8:00"], 0],
+["Когда работник обычно имеет право использовать отпуск за первый рабочий год?", ["По истечении шести месяцев непрерывной работы у данного работодателя, если законом не предусмотрено иное", "Только после двух лет работы", "Только после испытательного срока в один год", "В первый день работы без согласования"], 0],
+["Каков общий срок предупреждения работодателя об увольнении по собственному желанию?", ["Не позднее чем за две недели, если законом не установлен иной срок", "За один день во всех случаях", "За три месяца во всех случаях", "Предупреждать не требуется"], 0],
+["Можно ли поручить работнику работу, не обусловленную трудовым договором?", ["Как правило, нет, кроме случаев, предусмотренных ТК РФ и другими федеральными законами", "Да, в любое время без ограничений", "Да, если работодатель устно попросил", "Можно всегда, если работа срочная"], 0],
+["Какова нормальная продолжительность ежедневной работы для работников в возрасте от 15 до 16 лет во время учебного года, совмещающих работу с получением общего образования?", ["Не более 2,5 часов", "Не более 4 часов", "Не более 6 часов", "Не более 8 часов"], 0],
+["Что обязан обеспечить работодатель в области охраны труда?", ["Безопасные условия и охрану труда", "Только выдачу пропуска", "Только бесплатное питание", "Только корпоративную форму"], 0],
+["Что такое сверхурочная работа?", ["Работа по инициативе работодателя за пределами установленной для работника продолжительности рабочего времени в предусмотренных законом случаях", "Любая работа в выходной день по желанию работника", "Работа на дому", "Любая работа после обеда"], 0],
+["Можно ли привлекать беременных женщин к сверхурочной работе?", ["Нет, это запрещено Трудовым кодексом РФ", "Да, с устного согласия руководителя", "Да, если работа оплачивается в двойном размере", "Да, по распоряжению кадровой службы"], 0],
+["Какой документ подтверждает трудовую деятельность и стаж работника в предусмотренных законом случаях?", ["Трудовая книжка или сведения о трудовой деятельности", "Паспорт транспортного средства", "Договор дарения", "Свидетельство о рождении работодателя"], 0],
+["Что должен сделать работодатель при несчастном случае на производстве?", ["Организовать необходимые меры помощи, расследование и оформление случая по закону", "Скрыть происшествие", "Немедленно уволить пострадавшего", "Передать расследование коллегам без оформления"], 0],
+["Может ли работник отказаться от выполнения работы при возникновении опасности для его жизни и здоровья вследствие нарушения требований охраны труда?", ["Да, в предусмотренных ТК РФ случаях до устранения опасности", "Нет, работник обязан продолжать работу при любых обстоятельствах", "Только с разрешения клиента", "Только после увольнения"], 0],
+["Какова общая продолжительность ежегодного основного оплачиваемого отпуска?", ["28 календарных дней", "14 календарных дней", "21 рабочий день", "30 рабочих дней"], 0]
+ ]}
+};
+
+
+// Дополнительные задания для расширенной библиотеки (10 вопросов на каждую отрасль)
+const extraQuestions = {
+ criminal: [
+  ["Что признаётся преступлением небольшой тяжести?",["Умышленное или неосторожное деяние, за которое максимальное наказание не превышает установленных УК РФ пределов","Любое нарушение школьных правил","Только деяние без последствий","Любое административное правонарушение"],0],
+  ["Что такое наказание в уголовном праве?",["Мера государственного принуждения, назначаемая по приговору суда","Частное требование потерпевшего","Решение работодателя","Предупреждение общественной организации"],0],
+  ["Что означает принцип справедливости уголовного закона?",["Наказание и иные меры должны соответствовать характеру и степени общественной опасности деяния и обстоятельствам его совершения","Наказание всегда одинаково для всех деяний","Наказание определяется популярностью обвиняемого","Суд не учитывает обстоятельства дела"],0],
+  ["Что такое приготовление к преступлению?",["Приискание средств или орудий, сговор и иное умышленное создание условий для преступления, если оно не доведено до конца по независящим причинам","Любое обсуждение закона","Завершённое преступление","Добровольное возмещение ущерба"],0],
+  ["Кто является организатором преступления?",["Лицо, организовавшее совершение преступления или руководившее его исполнением, а также создавшее организованную группу или преступное сообщество в предусмотренных законом случаях","Любой очевидец","Только потерпевший","Лицо, случайно оказавшееся рядом"],0],
+  ["Что такое уголовная ответственность?",["Предусмотренная уголовным законом ответственность лица за совершённое преступление, реализуемая в установленном порядке","Любая моральная оценка поведения","Гражданский долг","Дисциплинарное взыскание"],0],
+  ["Какой принцип запрещает повторное осуждение за одно и то же преступление?",["Принцип недопустимости повторного осуждения за одно и то же преступление","Свобода договора","Принцип состязательности в гражданском споре","Принцип выборности"],0],
+  ["Что означает обратная сила уголовного закона?",["Закон, устраняющий преступность деяния, смягчающий наказание или иным образом улучшающий положение лица, имеет обратную силу","Любой новый закон применяется ко всем прошлым делам","Более строгий закон всегда действует задним числом","Суд может выбирать дату закона"],0],
+  ["Что такое судимость?",["Правовое состояние лица, связанное с обвинительным приговором и назначением наказания, с момента вступления приговора в силу до её погашения или снятия","Запись о любом административном штрафе","Наличие паспорта","Факт участия в судебном заседании как свидетеля"],0],
+  ["Как называется освобождение от уголовной ответственности при наличии предусмотренных УК РФ оснований?",["Освобождение от уголовной ответственности","Административная амнистия работодателя","Прекращение гражданского договора","Отмена Конституции"],0]
+ ],
+ administrative: [
+  ["Что является объектом административного правонарушения?",["Общественные отношения, охраняемые законодательством об административных правонарушениях","Только имущество государства","Исключительно семейные отношения","Только условия трудового договора"],0],
+  ["Что такое административная юрисдикция?",["Деятельность уполномоченных органов и судей по рассмотрению дел об административных правонарушениях","Заключение гражданских договоров","Разработка школьного расписания","Регистрация брака"],0],
+  ["Как называется документ, которым в предусмотренных случаях фиксируется административное правонарушение?",["Протокол об административном правонарушении","Завещание","Трудовая книжка","Договор аренды"],0],
+  ["Что может быть обстоятельством, смягчающим административную ответственность?",["Раскаяние лица, совершившего правонарушение","Повторное совершение однородного правонарушения","Продолжение противоправного поведения","Вовлечение несовершеннолетнего"],0],
+  ["Какой орган устанавливает административную ответственность за правонарушения в пределах предметов ведения субъекта РФ?",["Законодательный орган субъекта РФ в пределах полномочий","Любая коммерческая организация","Школьный совет","Только федеральный суд"],0],
+  ["Что такое административное задержание?",["Кратковременное ограничение свободы физического лица в исключительных случаях для обеспечения производства по делу","Вид лишения свободы по уголовному приговору","Обычный гражданский договор","Штраф работодателя"],0],
+  ["Какой общий принцип действует при назначении административного наказания?",["Наказание назначается в пределах, установленных законом, с учётом обстоятельств дела и личности виновного","Наказание выбирает потерпевший","Наказание не требует правового основания","Наказание всегда максимальное"],0],
+  ["Что означает малозначительность административного правонарушения?",["При определённых условиях судья, орган или должностное лицо могут освободить лицо от ответственности и ограничиться устным замечанием","Автоматическое признание лица невиновным во всех делах","Обязательное назначение ареста","Перевод дела в гражданское производство"],0],
+  ["Кто вправе обжаловать постановление по делу об административном правонарушении?",["Лица, которым такое право предоставлено КоАП РФ, включая привлечённое лицо и потерпевшего","Любой пользователь интернета от имени государства","Только составитель протокола","Только работодатель"],0],
+  ["Что такое дисквалификация как административное наказание?",["Лишение физического лица права занимать определённые должности или осуществлять определённую деятельность","Лишение свободы","Взыскание гражданского долга","Устное замечание"],0]
+ ],
+ civil: [
+  ["Что такое сделка?",["Действие граждан или юридических лиц, направленное на установление, изменение или прекращение гражданских прав и обязанностей","Любое бытовое обсуждение","Решение органа полиции","Административное наказание"],0],
+  ["Что такое недействительная сделка?",["Сделка, которая по основаниям, установленным законом, не влечёт обычных юридических последствий, кроме связанных с её недействительностью","Любой договор без печати","Любая устная договорённость","Сделка с высокой ценой"],0],
+  ["Что такое неустойка?",["Определённая законом или договором денежная сумма, которую должник уплачивает при неисполнении или ненадлежащем исполнении обязательства","Государственная пошлина","Заработная плата","Административный штраф"],0],
+  ["Как называется лицо, которому принадлежит право требования в обязательстве?",["Кредитор","Должник","Свидетель","Нотариус"],0],
+  ["Что такое исковая давность?",["Срок для защиты права по иску лица, право которого нарушено","Срок действия паспорта","Срок хранения договора","Период исполнения наказания"],0],
+  ["Что такое залог?",["Способ обеспечения обязательства, при котором кредитор при неисполнении обязательства получает преимущественное удовлетворение из стоимости заложенного имущества","Безвозмездная передача вещи","Вид наследования","Административная мера"],0],
+  ["Что означает принцип добросовестности в гражданском праве?",["Участники гражданских отношений должны действовать честно и разумно, учитывая права и законные интересы других лиц","Можно скрывать существенные обстоятельства всегда","Договоры не обязательны","Права принадлежат только сильной стороне"],0],
+  ["Что такое доверенность?",["Письменное уполномочие, выдаваемое одним лицом другому для представительства перед третьими лицами","Судебный приговор","Свидетельство о рождении","Документ о назначении наказания"],0],
+  ["Что такое обязательство?",["Правоотношение, в котором должник обязан совершить в пользу кредитора определённое действие или воздержаться от действия","Любое моральное обещание","Только право собственности","Административное производство"],0],
+  ["Как называется договор о безвозмездной передаче вещи или права в собственность?",["Договор дарения","Договор аренды","Договор подряда","Договор займа"],0]
+ ],
+ constitutional: [
+  ["Что означает прямое действие Конституции РФ?",["Конституционные положения могут применяться непосредственно в предусмотренных правом случаях","Конституция действует только после принятия отдельного указа","Конституция применяется только к государственным служащим","Её нормы имеют рекомендательный характер"],0],
+  ["Какая форма правления закреплена в России?",["Республиканская","Абсолютная монархия","Дуалистическая монархия","Теократия"],0],
+  ["Что такое федерация?",["Сложное союзное государство, состоящее из субъектов, обладающих определённым объёмом самостоятельности в рамках Конституции","Союз независимых государств без общей власти","Унитарное государство без территориальных единиц","Международная организация"],0],
+  ["Какой принцип характеризует правовое государство?",["Верховенство права и связанность государства законом","Неограниченная власть одного органа","Отсутствие судебной защиты","Приоритет ведомственных распоряжений над Конституцией"],0],
+  ["Как называется право граждан участвовать в выборах?",["Избирательное право","Право собственности","Право на отдых","Право на труд"],0],
+  ["Какой орган принимает федеральные законы?",["Федеральное Собрание в установленном Конституцией порядке","Правительство единолично","Конституционный Суд","Органы местного самоуправления"],0],
+  ["Что относится к основным конституционным обязанностям гражданина РФ?",["Соблюдение Конституции и законов, уплата законно установленных налогов и сборов","Обязательное членство в партии","Работа только в государственном секторе","Получение высшего образования"],0],
+  ["Что означает местное самоуправление?",["Самостоятельное решение населением вопросов местного значения в пределах закона","Подчинение всех бытовых вопросов федеральному министерству","Часть судебной власти","Частная коммерческая деятельность"],0],
+  ["Какой принцип гарантирует свободу совести?",["Каждому гарантируется свобода совести и вероисповедания","Государство назначает обязательную религию","Запрещено менять убеждения","Религиозные убеждения определяются работодателем"],0],
+  ["Что такое гражданство?",["Устойчивая правовая связь человека с государством, выражающаяся во взаимных правах и обязанностях","Разрешение на временное проживание","Факт регистрации по месту жительства","Наличие водительского удостоверения"],0]
+ ],
+ labor: [
+  ["Что такое рабочее время?",["Время, в течение которого работник в соответствии с правилами и договором должен исполнять трудовые обязанности","Любое время нахождения дома","Только время сверхурочной работы","Время ежегодного отпуска"],0],
+  ["Что такое время отдыха?",["Время, в течение которого работник свободен от исполнения трудовых обязанностей и может использовать его по своему усмотрению","Время обязательного присутствия на рабочем месте","Только обеденный перерыв любой продолжительности","Период испытания"],0],
+  ["Какой документ устанавливает правила внутреннего трудового распорядка?",["Локальный нормативный акт работодателя","Завещание работника","Постановление суда по гражданскому делу","Договор дарения"],0],
+  ["Что такое дисциплинарный проступок?",["Неисполнение или ненадлежащее исполнение работником по его вине возложенных трудовых обязанностей","Любое личное разногласие с коллегой","Гражданско-правовой долг","Административное правонарушение вне работы"],0],
+  ["Какие дисциплинарные взыскания предусмотрены ТК РФ как общие?",["Замечание, выговор, увольнение по соответствующим основаниям","Штраф, арест, лишение свободы","Предупреждение полиции и конфискация","Лишение водительских прав"],0],
+  ["Что такое коллективный договор?",["Правовой акт, регулирующий социально-трудовые отношения в организации или у индивидуального предпринимателя","Договор купли-продажи","Соглашение о наследовании","Приговор суда"],0],
+  ["Что такое минимальный размер оплаты труда?",["Установленная законом минимальная величина оплаты труда за полностью отработанную норму времени и выполненные нормы труда","Максимальная зарплата работника","Размер премии по усмотрению коллег","Размер пособия по безработице"],0],
+  ["Кто обязан обеспечивать безопасные условия и охрану труда?",["Работодатель","Только сам работник","Клиенты организации","Профсоюз вместо работодателя"],0],
+  ["Что такое перевод на другую работу?",["Постоянное или временное изменение трудовой функции и/или структурного подразделения в предусмотренных законом случаях","Изменение личного адреса работника","Получение отпуска","Любое устное поручение"],0],
+  ["Можно ли удерживать деньги из заработной платы?",["Только в случаях и пределах, предусмотренных ТК РФ и иными федеральными законами","Работодатель может удерживать любую сумму","Только по устной просьбе коллеги","Удержания всегда запрещены"],0]
+ ]
+};
+Object.keys(extraQuestions).forEach(key => { data[key].qs.push(...extraQuestions[key]); });
+
+const facts=[
+'Конституция РФ обладает высшей юридической силой и прямым действием на всей территории России.',
+'По общему правилу гражданская правоспособность возникает у человека в момент рождения.',
+'Нормальная продолжительность рабочего времени не может превышать 40 часов в неделю.',
+'Административная ответственность по общему правилу наступает с 16 лет.',
+'Уголовная ответственность по общему правилу наступает с 16 лет, а за отдельные преступления — с 14 лет.',
+'Общий срок исковой давности в гражданском праве составляет три года.',
+'Ежегодный основной оплачиваемый отпуск по общему правилу составляет 28 календарных дней.',
+'Федеральное Собрание — парламент Российской Федерации, состоящий из двух палат.'
+];
+const badgeDefs=[
+ {id:'first',icon:'🌱',name:'Первый шаг',desc:'Пройди первую викторину',test:p=>p.played>=1},
+ {id:'sharp',icon:'🎯',name:'Меткий ответ',desc:'Дай 10 правильных ответов',test:p=>p.correct>=10},
+ {id:'perfect',icon:'🏆',name:'Без ошибок',desc:'Заверши викторину на 100%',test:p=>p.perfect>=1},
+ {id:'scholar',icon:'📚',name:'Знаток права',desc:'Пройди викторины по 3 отраслям',test:p=>p.subjects.length>=3},
+ {id:'master',icon:'👑',name:'Мастер QuizMaster',desc:'Пройди все 5 отраслей',test:p=>p.subjects.length>=5}
+];
+function loadProgress(){try{return JSON.parse(localStorage.getItem('quizmasterProgress'))||{played:0,correct:0,perfect:0,subjects:[],xp:0}}catch(e){return {played:0,correct:0,perfect:0,subjects:[],xp:0}}}
+let progress=loadProgress();
+function saveProgress(){localStorage.setItem('quizmasterProgress',JSON.stringify(progress));updateDashboard()}
+function updateDashboard(){
+ document.getElementById('statPlayed').textContent=progress.played;
+ document.getElementById('statPoints').textContent=progress.correct;
+ const unlocked=badgeDefs.filter(b=>b.test(progress));
+ document.getElementById('statBadges').textContent=unlocked.length;
+ document.getElementById('achievementCount').textContent=`${unlocked.length} / ${badgeDefs.length}`;
+ document.getElementById('badgeGrid').innerHTML=badgeDefs.map(b=>`<div class="badge-item ${b.test(progress)?'unlocked':''}"><span class="badge-emoji">${b.icon}</span><b>${b.name}</b><small>${b.desc}</small></div>`).join('');
+}
+function showDailyFact(){
+ const day=Math.floor(Date.now()/86400000);
+ document.getElementById('dailyFact').textContent=facts[day%facts.length];
+}
+function toggleTheme(){
+ const dark=document.body.classList.toggle('dark');
+ localStorage.setItem('quizmasterTheme',dark?'dark':'light');
+ const button=document.getElementById('themeToggle');
+ button.innerHTML=dark?'☀️ <span>Светлая тема</span>':'🌙 <span>Тёмная тема</span>';
+}
+function initEnhancements(){
+ if(localStorage.getItem('quizmasterTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeToggle').innerHTML='☀️ <span>Светлая тема</span>'}
+ showDailyFact();updateDashboard();
+}
+
+
+let subject='',index=0,score=0,locked=false,currentQuestions=[],difficulty='medium';
+function show(id){['home','quiz','result','library','dictionary','cases','stats','cards'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.toggle('hidden',x!==id)});document.querySelectorAll('.school-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===id||((id==='quiz'||id==='result')&&b.dataset.section==='home')))}
+function showSection(id){show(id)}
+function selectedDifficulty(){return document.getElementById('difficulty')?.value||'medium'}
+function start(key){
+ subject=key;index=0;score=0;difficulty=selectedDifficulty();
+ currentQuestions=[...data[subject].qs].sort(()=>Math.random()-.5).slice(0,20);
+ show('quiz');render()
+}
+function render(){
+ locked=false;const item=currentQuestions[index];
+ document.getElementById('subjectPill').textContent=data[subject].name+' · '+({easy:'Лёгкий',medium:'Средний',hard:'Экспертный'}[difficulty]);
+ document.getElementById('qcount').textContent=`Вопрос ${index+1} из ${currentQuestions.length}`;
+ document.getElementById('bar').style.width=`${index/currentQuestions.length*100}%`;
+ document.getElementById('question').textContent=item[0];
+ document.getElementById('feedback').innerHTML='';document.getElementById('feedback').className='feedback';
+ document.getElementById('next').disabled=true;document.getElementById('next').textContent=index===currentQuestions.length-1?'Результат →':'Далее →';
+ const box=document.getElementById('answers');box.innerHTML='';
+ item[1].forEach((answer,i)=>{const btn=document.createElement('button');btn.className='answer';btn.textContent=`${String.fromCharCode(65+i)}. ${answer}`;btn.onclick=()=>choose(i);box.appendChild(btn)})
+}
+function explanationFor(key,item){
+ const explanations={
+ criminal:'Уголовно-правовые правила определяются прежде всего УК РФ. При решении вопроса важно учитывать состав преступления, форму вины и конкретные обстоятельства.',
+ administrative:'Административная ответственность применяется только при наличии предусмотренных законом признаков правонарушения и с соблюдением процедуры КоАП РФ.',
+ civil:'Гражданское право регулирует имущественные и связанные с ними личные неимущественные отношения. Права участников защищаются способами, установленными ГК РФ.',
+ constitutional:'Конституционные нормы закрепляют основы государственного строя, систему публичной власти, права, свободы и обязанности человека и гражданина.',
+ labor:'Трудовые отношения регулируются ТК РФ и иными нормативными актами. Гарантии работника нельзя произвольно уменьшать соглашением сторон.'
+ };
+ return explanations[key]+' Правильный вариант: «'+item[1][item[2]]+'».'
+}
+function choose(i){
+ if(locked)return;locked=true;
+ const item=currentQuestions[index],correct=item[2],buttons=[...document.querySelectorAll('.answer')];
+ buttons.forEach((btn,n)=>{btn.disabled=true;if(n===correct)btn.classList.add('correct');else if(n===i)btn.classList.add('wrong')});
+ const f=document.getElementById('feedback');
+ if(i===correct){
+  score++;const award={easy:10,medium:15,hard:20}[difficulty];progress.xp=(progress.xp||0)+award;
+  f.innerHTML='✓ Правильно! +'+award+' XP<div class="explanation"><b>Почему это правильно?</b><br>'+explanationFor(subject,item)+'</div>';f.classList.add('good');
+ }else{
+  f.innerHTML='✗ Не совсем. Правильный ответ: '+item[1][correct]+'.<div class="explanation"><b>Разбор ответа</b><br>'+explanationFor(subject,item)+'</div>';f.classList.add('bad');
+ }
+ document.getElementById('next').disabled=false;
+ document.getElementById('bar').style.width=`${(index+1)/currentQuestions.length*100}%`;
+ updateXp();
+}
+function nextQuestion(){if(!locked)return;if(index<currentQuestions.length-1){index++;render()}else finish()}
+function finish(){
+ show('result');const total=currentQuestions.length,percent=score/total*100;
+ const bonus=score===total?50:Math.round(score*2);progress.xp=(progress.xp||0)+bonus;
+ progress.played++;progress.correct+=score;if(percent===100)progress.perfect++;
+ if(!progress.subjects.includes(subject))progress.subjects.push(subject);
+ saveProgress();updateXp();
+ document.getElementById('score').textContent=`${score}/${total}`;
+ document.getElementById('resultIcon').textContent=percent===100?'🏆':percent>=60?'🎉':'💪';
+ document.getElementById('resultTitle').textContent=percent===100?'Превосходно!':percent>=60?'Хороший результат!':'Продолжай тренироваться!';
+ document.getElementById('resultText').textContent=`Предмет: ${data[subject].name}. Правильных ответов: ${score} из ${total} (${percent}%). Бонус за завершение: +${bonus} XP.`;
+}
+function restart(){start(subject)}function goHome(){show('home')}
+function updateXp(){
+ const xp=progress.xp||0,level=Math.floor(xp/100)+1,within=xp%100;
+ const el=id=>document.getElementById(id);
+ if(el('levelLabel'))el('levelLabel').textContent='Уровень '+level;
+ if(el('xpLabel'))el('xpLabel').textContent=xp+' XP';
+ if(el('xpNext'))el('xpNext').textContent='/ '+(100-within)+' XP до следующего уровня';
+ if(el('xpFill'))el('xpFill').style.width=within+'%';
+}
+function openLibrary(){
+ const select=document.getElementById('librarySubject');
+ if(select.options.length===1)Object.keys(data).forEach(key=>{const opt=document.createElement('option');opt.value=key;opt.textContent=data[key].name;select.appendChild(opt)});
+ show('library');renderLibrary()
+}
+function renderLibrary(){
+ const key=document.getElementById('librarySubject').value,query=document.getElementById('librarySearch').value.toLowerCase();
+ const rows=[];
+ Object.keys(data).filter(k=>key==='all'||k===key).forEach(k=>data[k].qs.forEach((q,n)=>{if((q[0]+' '+q[1].join(' ')).toLowerCase().includes(query))rows.push({key:k,q,n})}));
+ document.getElementById('libraryCount').textContent='Найдено вопросов: '+rows.length;
+ document.getElementById('libraryList').innerHTML=rows.map(({key,q,n})=>`<article class="library-item"><b>${escapeHtml(q[0])}</b><p>Правильный ответ: ${escapeHtml(q[1][q[2]])}</p><p>${escapeHtml(explanationFor(key,q))}</p><div class="library-meta"><span>${escapeHtml(data[key].name)}</span><span>Вопрос ${n+1}</span></div></article>`).join('')||'<p class="note">По запросу ничего не найдено.</p>';
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const legalTerms=[
+ ['Адвокат','Лицо, получившее статус адвоката и право осуществлять адвокатскую деятельность в установленном законом порядке.'],
+ ['Административное правонарушение','Противоправное виновное действие или бездействие, за которое КоАП РФ или закон субъекта РФ устанавливает административную ответственность.'],
+ ['Апелляция','Пересмотр судебного акта, не вступившего в законную силу, в установленном процессуальным законом порядке.'],
+ ['Вина','Психическое отношение лица к совершаемому деянию и его последствиям; в уголовном праве выражается в форме умысла или неосторожности.'],
+ ['Гражданская дееспособность','Способность гражданина своими действиями приобретать и осуществлять гражданские права, создавать для себя обязанности и исполнять их.'],
+ ['Гражданская правоспособность','Способность иметь гражданские права и нести обязанности.'],
+ ['Договор','Соглашение двух или нескольких лиц об установлении, изменении или прекращении гражданских прав и обязанностей.'],
+ ['Доказательства','Сведения о фактах, на основании которых суд или уполномоченный орган устанавливает обстоятельства дела.'],
+ ['Исковая давность','Срок для защиты права по иску лица, право которого нарушено.'],
+ ['Конституция','Основной закон государства, обладающий высшей юридической силой.'],
+ ['Кредитор','Лицо, имеющее право требовать от должника исполнения обязательства.'],
+ ['Наказание','Мера государственного принуждения, назначаемая по приговору суда лицу, признанному виновным в преступлении.'],
+ ['Наследование','Переход имущества умершего к другим лицам в порядке универсального правопреемства.'],
+ ['Неустойка','Определённая законом или договором денежная сумма, подлежащая уплате при нарушении обязательства.'],
+ ['Оферта','Предложение заключить договор, содержащее его существенные условия и выражающее намерение заключить договор при принятии предложения.'],
+ ['Правоспособность','Способность быть носителем прав и обязанностей.'],
+ ['Презумпция невиновности','Принцип, согласно которому лицо считается невиновным, пока его виновность не доказана в установленном законом порядке.'],
+ ['Работодатель','Физическое или юридическое лицо, вступившее в трудовые отношения с работником.'],
+ ['Сделка','Действие, направленное на установление, изменение или прекращение гражданских прав и обязанностей.'],
+ ['Субъект права','Лицо или организация, способные быть участниками правоотношений.'],
+ ['Трудовой договор','Соглашение между работодателем и работником о выполнении трудовой функции и условиях труда.'],
+ ['Юридическое лицо','Организация, имеющая обособленное имущество и отвечающая им по своим обязательствам.']
+];
+function openDictionary(){show('dictionary');renderDictionary()}
+function renderDictionary(){
+ const query=document.getElementById('dictionarySearch').value.toLowerCase();
+ const terms=legalTerms.filter(t=>(t[0]+' '+t[1]).toLowerCase().includes(query));
+ document.getElementById('dictionaryList').innerHTML=terms.map(t=>`<article class="term-item"><b>${escapeHtml(t[0])}</b><p>${escapeHtml(t[1])}</p></article>`).join('')||'<p class="note">Термины не найдены.</p>';
+}
+function initEnhancements(){
+ if(localStorage.getItem('quizmasterTheme')==='dark'){document.body.classList.add('dark');document.getElementById('themeToggle').innerHTML='☀️ <span>Светлая тема</span>'}
+ showDailyFact();updateDashboard();updateXp();
+}
+
+const legalCases=[
+{category:'Гражданское право',difficulty:'Средний уровень',title:'Покупка неисправного товара',text:'Покупатель приобрёл новый телефон. Через два дня обнаружился недостаток. Продавец отказывается принимать товар, ссылаясь на то, что покупатель уже пользовался телефоном.',options:['Предъявить продавцу требование, предусмотренное законодательством о защите прав потребителей','Отказаться от любых требований','Обратиться исключительно в полицию','Самостоятельно назначить продавцу штраф'],correct:0,why:'Закон о защите прав потребителей предусматривает способы защиты при обнаружении недостатка товара. Конкретное требование зависит от характера недостатка и обстоятельств покупки.'},
+{category:'Трудовое право',difficulty:'Лёгкий уровень',title:'Задержка заработной платы',text:'Работодатель задерживает выплату заработной платы. Работник хочет узнать, какие действия доступны ему по трудовому законодательству.',options:['Проверить сроки выплаты и обратиться к работодателю, а при необходимости — в уполномоченные органы','Самостоятельно удержать имущество работодателя','Не выходить на работу без соблюдения установленной процедуры','Отказаться от договора задним числом'],correct:0,why:'Трудовой кодекс устанавливает обязанности работодателя по своевременной выплате зарплаты и предусматривает способы защиты трудовых прав. Возможность приостановления работы зависит от условий и исключений закона.'},
+{category:'Административное право',difficulty:'Средний уровень',title:'Постановление о штрафе',text:'Гражданин получил копию постановления по делу об административном правонарушении и не согласен с выводами. Он хочет оспорить решение.',options:['Подать жалобу в порядке и сроки, предусмотренные КоАП РФ','Игнорировать постановление — оно автоматически отменится','Обратиться к работодателю для отмены штрафа','Самостоятельно изменить постановление'],correct:0,why:'КоАП РФ предусматривает порядок обжалования постановлений. Общий срок подачи жалобы обычно составляет 10 дней со дня вручения или получения копии постановления с учётом правил закона.'},
+{category:'Уголовное право',difficulty:'Средний уровень',title:'Необходимая оборона',text:'На человека совершается общественно опасное нападение. Защищаясь от него, он причиняет нападающему вред. Необходимо оценить ситуацию с точки зрения уголовного права.',options:['Проверить наличие условий необходимой обороны и пределы её допустимости','Считать любое причинение вреда автоматически преступлением','Считать допустимым любой вред после окончания нападения','Оценивать ситуацию только по мнению очевидцев'],correct:0,why:'Статья 37 УК РФ регулирует необходимую оборону. Правовая оценка зависит от характера и опасности посягательства, обстановки защиты и других обстоятельств.'},
+{category:'Конституционное право',difficulty:'Лёгкий уровень',title:'Право на судебную защиту',text:'Гражданин считает, что его права нарушены действиями государственного органа, и хочет добиться правовой защиты.',options:['Использовать предусмотренные законом способы обжалования и судебной защиты','Считать решения органов власти необжалуемыми','Самостоятельно отменить акт государственного органа','Обратиться только к знакомым должностным лицам'],correct:0,why:'Конституция РФ гарантирует государственную и судебную защиту прав и свобод. Порядок обращения зависит от характера спора и применимых процессуальных норм.'}
+];
+let caseIndex=0,caseLocked=false,caseSolved=0;
+function openCases(){caseIndex=0;caseSolved=0;renderCase();show('cases')}
+function renderCase(){const c=legalCases[caseIndex];caseLocked=false;document.getElementById('caseCategory').textContent=c.category;document.getElementById('caseDifficulty').textContent=c.difficulty;document.getElementById('caseNumber').textContent=`Ситуация ${caseIndex+1} из ${legalCases.length}`;document.getElementById('caseTitle').textContent=c.title;document.getElementById('caseText').textContent=c.text;document.getElementById('caseFeedback').innerHTML='';document.getElementById('caseNext').disabled=true;document.getElementById('caseNext').textContent=caseIndex===legalCases.length-1?'Завершить практикум':'Следующая ситуация →';const box=document.getElementById('caseOptions');box.innerHTML='';c.options.forEach((o,i)=>{const b=document.createElement('button');b.className='case-option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>chooseCase(i);box.appendChild(b)})}
+function chooseCase(i){if(caseLocked)return;caseLocked=true;const c=legalCases[caseIndex];document.querySelectorAll('.case-option').forEach((b,n)=>{b.disabled=true;if(n===c.correct)b.classList.add('correct');else if(n===i)b.classList.add('incorrect')});if(i===c.correct)caseSolved++;document.getElementById('caseFeedback').innerHTML=`<div class="case-result"><b>${i===c.correct?'✓ Верно!':'Разберём правильный подход'}</b><p>${escapeHtml(c.why)}</p></div>`;document.getElementById('caseNext').disabled=false}
+function nextCase(){if(!caseLocked)return;if(caseIndex<legalCases.length-1){caseIndex++;renderCase()}else{document.getElementById('caseTitle').textContent='Практикум завершён!';document.getElementById('caseText').textContent=`Правильных решений: ${caseSolved} из ${legalCases.length}.`;document.getElementById('caseOptions').innerHTML='';document.getElementById('caseFeedback').innerHTML='<div class="case-result">Отличная работа! Изучай правовое обоснование каждого решения.</div>';document.getElementById('caseNext').disabled=true;document.getElementById('caseNext').textContent='Завершено'}}
+function openStats(){show('stats');renderStats()}
+function renderStats(){const accuracy=progress.played?Math.round(progress.correct/(progress.played*20)*100):0;document.getElementById('statsPlayed').textContent=progress.played;document.getElementById('statsAccuracy').textContent=progress.played?accuracy+'%':'—';document.getElementById('statsXp').textContent=progress.xp||0;document.getElementById('statsBadges').textContent=badgeDefs.filter(b=>b.test(progress)).length;const xp=progress.xp||0,level=Math.floor(xp/100)+1,within=xp%100;document.getElementById('statsLevel').textContent='Уровень '+level;document.getElementById('statsXpFill').style.width=within+'%';document.getElementById('statsXpCaption').textContent=`${xp} XP · ${within} / 100 XP до следующего уровня`;const box=document.getElementById('subjectStats');box.innerHTML='';Object.keys(data).forEach(k=>{const row=document.createElement('div');row.className='chart-row';const pct=progress.subjects.includes(k)?accuracy:0;row.innerHTML=`<span>${escapeHtml(data[k].name)}</span><div class="chart-track"><div class="chart-fill" style="width:${pct}%"></div></div><b>${pct}%</b>`;box.appendChild(row)})}
+const flashTerms=[['Презумпция невиновности','Лицо считается невиновным, пока его виновность не доказана в установленном законом порядке.','Уголовное право'],['Правоспособность','Способность иметь гражданские права и нести обязанности.','Гражданское право'],['Оферта','Предложение заключить договор, содержащее существенные условия.','Гражданское право'],['Административное правонарушение','Противоправное виновное действие или бездействие, за которое законом установлена административная ответственность.','Административное право'],['Конституция','Основной закон государства, обладающий высшей юридической силой.','Конституционное право'],['Трудовой договор','Соглашение между работодателем и работником о выполнении трудовой функции и условиях труда.','Трудовое право'],['Необходимая оборона','Защита личности и прав от общественно опасного посягательства в пределах, установленных законом.','Уголовное право'],['Исковая давность','Срок для защиты права по иску лица, право которого нарушено.','Гражданское право']];
+let flashIndex=0,flashList=flashTerms.map((x,i)=>[...x,i]),flashFlipped=false,flashKnown=new Set(),flashRepeat=new Set();
+function openFlashcards(){filterFlashcards();show('cards')}
+function filterFlashcards(){const cat=document.getElementById('flashCategory').value;flashList=flashTerms.map((x,i)=>[...x,i]).filter(x=>cat==='all'||x[2]===cat);flashIndex=0;flashFlipped=false;renderFlashcard()}
+function renderFlashcard(){if(!flashList.length)return;const x=flashList[flashIndex];document.getElementById('flashcard').classList.toggle('flipped',flashFlipped);document.getElementById('flashLabel').textContent=flashFlipped?x[2].toUpperCase():'ТЕРМИН';document.getElementById('flashTerm').textContent=flashFlipped?x[1]:x[0];document.getElementById('flashCounter').textContent=`Карточка ${flashIndex+1} из ${flashList.length}`;document.getElementById('flashProgress').textContent=`Знаю: ${flashKnown.size} · Повторить: ${flashRepeat.size}`}
+function flipFlashcard(){flashFlipped=!flashFlipped;renderFlashcard()}function nextFlashcard(){if(!flashList.length)return;flashIndex=(flashIndex+1)%flashList.length;flashFlipped=false;renderFlashcard()}function prevFlashcard(){if(!flashList.length)return;flashIndex=(flashIndex-1+flashList.length)%flashList.length;flashFlipped=false;renderFlashcard()}function markFlashcard(known){if(!flashList.length)return;const id=flashList[flashIndex][3];if(known){flashKnown.add(id);flashRepeat.delete(id)}else{flashRepeat.add(id);flashKnown.delete(id)}nextFlashcard()}
+
+initEnhancements();
+
+</script></body></html>
